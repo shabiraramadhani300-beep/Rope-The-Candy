@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petualang Peluang: Monster Hijau &amp; Permen Spiral</title>
+<style>
+:root{--sky1:#4cc3ff;--sky2:#d9f3ff;--g:#4fcf55;--gd:#2a9d3a;--o:#ff9f1c;--y:#ffd93d;--ink:#17375e;--card:#fffdf5;--bad:#e5484d;--ok:#1f9d55}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky1),var(--sky2) 70%,#fff);background-attachment:fixed;font-size:clamp(15px,1.3vw+11px,19px);line-height:1.5;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:"Baloo 2","Fredoka","Trebuchet MS",sans-serif;margin:.2em 0;line-height:1.15}
+h1{font-size:clamp(1.8rem,6vw,3.4rem)}h2{font-size:clamp(1.3rem,3.5vw,2rem)}
+header{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.6rem 1rem;background:#ffffffcc;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header b{font-size:1.05em}
+main{max-width:1000px;margin:0 auto;padding:1rem}
+.card{background:var(--card);border-radius:22px;padding:clamp(.9rem,2.5vw,1.6rem);margin:.8rem 0;border:3px solid #fff;box-shadow:0 6px 0 #0a4f8a22}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:.55em 1.2em;background:var(--o);color:#fff;cursor:pointer;box-shadow:0 4px 0 #c46f00;margin:.2rem;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c46f00}
+.btn.g{background:var(--g);box-shadow:0 4px 0 var(--gd)}.btn.s{background:#fff;color:var(--ink);box-shadow:0 4px 0 #b7d3e6}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+input,textarea,select{font:inherit;padding:.5em .8em;border-radius:14px;border:2px solid #9ccbe8;width:100%;max-width:420px;background:#fff}
+.hero{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:center;text-align:center}
+.hero>div{flex:1 1 280px}
+.hang{position:relative;display:inline-block}
+.rope{width:4px;height:50px;background:#8a5a2b;margin:0 auto;border-radius:2px}
+.candy{width:clamp(56px,10vw,84px);aspect-ratio:1;border-radius:50%;margin:0 auto;background:repeating-conic-gradient(from 0deg,#ff9f1c 0 22deg,#ffe066 22deg 44deg);box-shadow:inset -6px -8px 12px #0003,inset 6px 6px 10px #fff8,0 4px 6px #0003;position:relative;animation:sw 3s ease-in-out infinite;transform-origin:top center}
+.candy::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#fff6}
+.swing{transform-origin:top center;animation:sw 3.2s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.hop{animation:hop .6s ease}
+@keyframes hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-26px) scale(1.06)}60%{transform:translateY(0) scale(1.1,.9)}}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;align-items:start}
+@media (orientation:portrait),(max-width:700px){.map{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:380px){.map{grid-template-columns:1fr}}
+.pos{text-align:center;background:#fffdf5;border-radius:20px;padding:.5rem .6rem 1rem;border:3px solid #fff;box-shadow:0 5px 0 #0a4f8a22}
+.pos.lock{filter:grayscale(.8);opacity:.7}
+.pos small{display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem}
+.tab{font:inherit;font-weight:700;border:0;background:#fff;color:var(--ink);padding:.4em 1em;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--g);color:#fff}
+.form{background:#eaf7ff;border-left:6px solid var(--o);padding:.6rem 1rem;border-radius:12px;margin:.5rem 0;font-weight:700}
+.opt{display:flex;gap:.7rem;align-items:center;width:100%;text-align:left;font:inherit;background:#fff;border:3px solid #cfe6f5;border-radius:16px;padding:.6em .9em;margin:.35rem 0;cursor:pointer}
+.opt b{background:var(--o);color:#fff;border-radius:50%;min-width:2em;height:2em;display:grid;place-items:center}
+.opt.ok{border-color:var(--ok);background:#e5f8ec}.opt.no{border-color:var(--bad);background:#fdeaea}
+.fb{padding:.7rem 1rem;border-radius:14px;margin:.6rem 0}.fb.ok{background:#e5f8ec}.fb.no{background:#fdeaea}
+.bar{height:16px;background:#d6ecfa;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--y));transition:width .4s}
+.chart{display:flex;gap:1rem;align-items:flex-end;height:200px;padding:.5rem;background:#fff;border-radius:16px;justify-content:space-around}
+.col{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.pair{display:flex;gap:4px;align-items:flex-end;height:calc(100% - 3.6em);justify-content:center}
+.pair i{display:block;width:40%;max-width:36px;border-radius:8px 8px 0 0;transition:height .3s}
+.row{display:flex;flex-wrap:wrap;gap:.8rem}.row>label{flex:1 1 140px}
+#cert{border:10px double var(--g);background:linear-gradient(180deg,#e9f8ff,#fffbe8);border-radius:20px;padding:clamp(1rem,4vw,2.5rem);text-align:center}
+.mute{background:none;border:0;font-size:1.4em;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media print{@page{size:A4 landscape;margin:10mm}body{background:#fff}body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:absolute;left:0;top:0;width:100%;border-width:10px}}
+</style>
+</head>
+<body>
+<header><b>🍬 Petualang Peluang</b><span id="hd"></span><span><button class="mute" id="mu" title="Suara">🔊</button><button class="btn s" onclick="go('title')">Beranda</button></span></header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const S={name:'',kls:'',done:[0,0,0,0],stars:[0,0,0,0],ref:{},mute:false,view:'title',p:0,tab:0};
+/* ---------- suara (Web Audio) ---------- */
+let AC;function snd(t){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const f=t?[523,659,784]:[220,165];f.forEach((x,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=t?'triangle':'sawtooth';o.frequency.value=x;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+i*.1);o.stop(AC.currentTime+i*.1+.15)})}catch(e){}}
+$('#mu').onclick=()=>{S.mute=!S.mute;$('#mu').textContent=S.mute?'🔇':'🔊'};
+/* ---------- karakter ---------- */
+const mon=(w,c='#4fcf55',id='')=>`<svg id="${id}" width="${w}" viewBox="0 0 120 120" role="img" aria-label="Monster hijau"><ellipse cx="60" cy="72" rx="46" ry="42" fill="${c}"/><ellipse cx="60" cy="72" rx="46" ry="42" fill="none" stroke="#2a9d3a" stroke-width="3"/><circle cx="40" cy="52" r="18" fill="#fff"/><circle cx="80" cy="52" r="18" fill="#fff"/><circle cx="43" cy="55" r="8" fill="#17375e"/><circle cx="77" cy="55" r="8" fill="#17375e"/><circle cx="46" cy="51" r="3" fill="#fff"/><circle cx="80" cy="51" r="3" fill="#fff"/><path d="M36 86q24 22 48 0" fill="#17375e"/><path d="M42 88l4 7 4-5 5 8 5-8 5 5 4-7" fill="#fff"/><circle cx="22" cy="40" r="6" fill="${c}"/><circle cx="98" cy="40" r="6" fill="${c}"/></svg>`;
+const cd=()=>`<div class="hang"><div class="rope"></div><div class="candy"></div></div>`;
+function hopAll(){document.querySelectorAll('.mon').forEach(e=>{e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop')})}
+/* ---------- konten ---------- */
+const POS=[
+{n:'Gerbang Pencacahan & Permutasi',ic:'🚪',
+ tuj:['Menerapkan aturan perkalian untuk menghitung banyak cara.','Membedakan situasi yang memerlukan urutan (permutasi).','Memodelkan masalah kode, susunan, dan jalur menjadi rumus faktorial.'],
+ mat:[['Aturan Perkalian','Jika tahap 1 punya n₁ cara, tahap 2 punya n₂ cara, dst., maka total = n₁ × n₂ × … × nₖ.'],['Faktorial','n! = n × (n−1) × … × 1, dan 0! = 1. Contoh: 4! = 24.'],['Permutasi','Urutan PENTING. P(n,r) = n! / (n−r)!. Jika ada unsur sama: n! / (k₁! k₂! …).']],
+ ctx:'Monster Besar dan Monster Kecil menemukan peti permen dengan kode 3 angka berbeda dari angka 1–5.',
+ ex:['Kode tersusun dari 3 posisi dan angka tidak boleh berulang, jadi urutan penting → permutasi.','Posisi 1: 5 pilihan, posisi 2: 4 pilihan, posisi 3: 3 pilihan.','Banyak kode = 5 × 4 × 3 = 60, sama dengan P(5,3) = 5!/2! = 60.'],
+ q:[
+ {t:'mc',s:'Monster Besar punya 3 tali dan 4 permen spiral. Ia memilih 1 tali dan 1 permen. Banyak pilihan?',o:['7','12','24','1','81'],a:1,e:'Aturan perkalian: 3 × 4 = 12. Jawaban 7 muncul jika salah menjumlahkan.'},
+ {t:'mc',s:'Dari huruf A, B, C, D, E dibuat sandi 3 huruf berbeda. Banyak sandi?',o:['10','15','125','120','60'],a:4,e:'P(5,3) = 5×4×3 = 60. Nilai 10 adalah kombinasi C(5,3), yang mengabaikan urutan.'},
+ {t:'num',s:'Banyak susunan huruf pada kata PERMEN (huruf E muncul 2 kali)?',a:360,e:'6!/2! = 720/2 = 360.'},
+ {t:'tf',s:'Benar atau salah: Empat monster berbaris dalam satu barisan dapat disusun dalam 24 cara.',a:true,e:'Benar. 4! = 4×3×2×1 = 24 karena urutan berbaris diperhatikan.'}]},
+{n:'Lembah Kombinasi',ic:'🏞️',
+ tuj:['Menjelaskan beda permutasi dan kombinasi.','Menghitung C(n,r) pada pemilihan tim atau kelompok.','Menggabungkan aturan perkalian dengan kombinasi.'],
+ mat:[['Kombinasi','Urutan TIDAK penting. C(n,r) = n! / (r!(n−r)!).'],['Sifat','C(n,r) = C(n,n−r). Contoh: C(10,8) = C(10,2) = 45.'],['Cara memilih','Tanya diri sendiri: kalau tukar urutan, apakah hasilnya dianggap sama? Jika ya → kombinasi.']],
+ ctx:'Monster Kecil harus memilih tim penjelajah lembah dari beberapa teman monster.',
+ ex:['Memilih 3 dari 6 monster tanpa jabatan, urutan tidak penting → kombinasi.','C(6,3) = 6!/(3!·3!) = (6×5×4)/(3×2×1).','= 120/6 = 20 tim berbeda.'],
+ q:[
+ {t:'mc',s:'Dari 7 monster dipilih 3 untuk menjelajah. Banyak tim berbeda?',o:['21','210','35','42','5040'],a:2,e:'C(7,3) = 35. Nilai 210 adalah permutasi P(7,3), kesalahan umum saat urutan diperhatikan.'},
+ {t:'mc',s:'Regu terdiri atas 5 monster putra dan 4 monster putri. Dipilih 2 putra dan 2 putri. Banyak cara?',o:['16','90','36','60','126'],a:3,e:'C(5,2) × C(4,2) = 10 × 6 = 60.'},
+ {t:'num',s:'Hitung C(10,8).',a:45,e:'C(10,8) = C(10,2) = 10×9/2 = 45.'},
+ {t:'mc',s:'Pilih kombinasi yang tepat: memilih KETUA dan WAKIL dari 6 monster adalah masalah ...',o:['Kombinasi, hasilnya 15','Kombinasi, hasilnya 30','Permutasi, hasilnya 15','Permutasi, hasilnya 30','Aturan penjumlahan, hasilnya 12'],a:4-1,e:'Ketua dan wakil berbeda jabatan sehingga urutan penting → permutasi P(6,2) = 30.'}]},
+{n:'Menara Peluang & Kejadian Majemuk',ic:'🗼',
+ tuj:['Menghitung peluang kejadian dengan P(A) = n(A)/n(S).','Membedakan kejadian saling lepas, tidak saling lepas, saling bebas, dan bersyarat.','Memilih rumus yang tepat dari narasi masalah.'],
+ mat:[['Peluang dasar','P(A) = n(A)/n(S), 0 ≤ P(A) ≤ 1, dan P(Aᶜ) = 1 − P(A).'],['Saling lepas / tidak','Saling lepas: P(A∪B) = P(A)+P(B). Tidak saling lepas: P(A∪B) = P(A)+P(B)−P(A∩B).'],['Bebas & bersyarat','Saling bebas: P(A∩B) = P(A)·P(B). Bersyarat: P(A|B) = P(A∩B)/P(B).']],
+ ctx:'Spinner keberuntungan, dadu, dan koin keramat menjaga menara permen.',
+ ex:['Satu dadu dilempar. A = mata prima {2,3,5}, n(A)=3, n(S)=6.','P(A) = 3/6 = 1/2.','Komplemen: peluang tidak prima = 1 − 1/2 = 1/2.'],
+ q:[
+ {t:'mc',s:'Sebuah dadu dilempar sekali. Peluang muncul mata dadu prima?',o:['1/6','1/3','2/3','5/6','1/2'],a:4,e:'Prima = {2,3,5} sehingga 3/6 = 1/2. Angka 1 bukan prima.'},
+ {t:'mc',s:'Kartu bernomor 1–10 diambil satu. Peluang nomor genap ATAU lebih dari 8?',o:['1/2','7/10','3/5','2/5','4/5'],a:2,e:'Genap {2,4,6,8,10}=5, >8 {9,10}=2, irisan {10}=1. Peluang = (5+2−1)/10 = 3/5. Kejadian tidak saling lepas.'},
+ {t:'num',s:'Koin dan dadu dilempar bersamaan. Peluang muncul Angka dan mata 6? (pecahan a/b atau desimal)',a:1/12,tol:.002,e:'Saling bebas: 1/2 × 1/6 = 1/12 ≈ 0,0833.'},
+ {t:'mc',s:'Kantong berisi 5 permen merah dan 3 biru. Diambil 2 satu per satu tanpa pengembalian. Peluang keduanya merah?',o:['25/64','5/14','5/8','10/28','1/2'],a:1,e:'Bersyarat: 5/8 × 4/7 = 20/56 = 5/14. Jawaban 25/64 salah karena menganggap dengan pengembalian.'}]},
+{n:'Puncak Tantangan',ic:'🏔️',
+ tuj:['Memecahkan masalah peluang yang menggabungkan kombinasi dan kejadian majemuk.','Menghitung frekuensi harapan Fh = n × P(A).','Mengambil keputusan berdasarkan peluang dan simulasi.'],
+ mat:[['Peluang dengan kombinasi','Pengambilan sekaligus: P = C(favorit)/C(total).'],['Frekuensi harapan','Fh(A) = n × P(A), dengan n banyak percobaan.'],['Hukum bilangan besar','Semakin banyak percobaan, frekuensi relatif semakin mendekati peluang teoretis.']],
+ ctx:'Raja Permen menantang Monster Besar dan Kecil mengambil permen dari kantong ajaib.',
+ ex:['Kantong: 4 oranye, 6 kuning. Ambil 2 sekaligus. P(keduanya oranye).','Favorit = C(4,2) = 6, total = C(10,2) = 45.','P = 6/45 = 2/15.'],
+ q:[
+ {t:'mc',s:'Kantong berisi 6 permen merah dan 4 kuning. Diambil 3 sekaligus. Peluang semuanya merah?',o:['1/6','1/5','3/10','6/10','1/3'],a:0,e:'C(6,3)/C(10,3) = 20/120 = 1/6.'},
+ {t:'tf',s:'Benar atau salah: Dua kejadian yang saling lepas pasti saling bebas.',a:false,e:'Salah. Jika A dan B saling lepas dan peluangnya positif, P(A∩B)=0 ≠ P(A)·P(B), jadi keduanya tidak bebas.'},
+ {t:'num',s:'Sebuah dadu dilempar 120 kali. Frekuensi harapan muncul mata 6?',a:20,e:'Fh = 120 × 1/6 = 20.'},
+ {t:'mc',s:'P(A)=0,4 dan P(B)=0,5 dengan A, B saling bebas. Nilai P(A∪B)?',o:['0,9','0,2','0,45','0,7','0,1'],a:3,e:'P(A∩B)=0,4×0,5=0,2; P(A∪B)=0,4+0,5−0,2=0,7. Jawaban 0,9 lupa mengurangi irisan.'}]}
+];
+const REF=['Bagian mana yang paling menantang bagimu?','Kapan kamu memakai permutasi dan kapan kombinasi? Jelaskan dengan contoh sendiri.','Bagaimana simulasi membantumu memahami peluang?'];
+/* ---------- navigasi ---------- */
+function go(v,p,t){S.view=v;if(p!=null)S.p=p;S.tab=t||0;render();window.scrollTo(0,0)}
+const tot=()=>S.stars.reduce((a,b)=>a+b,0);
+const unl=i=>i==0||S.done[i-1];
+function render(){
+ $('#hd').innerHTML=S.name?`${S.name} · ⭐ ${tot()}/12`:'';
+ ({title,map,pos,quiz,refl,cert})[S.view]();
+}
+/* ---------- judul ---------- */
+function title(){
+ $('#app').innerHTML=`<div class="card hero"><div class="mon">${mon(140)}</div><div><h1>Petualang Peluang</h1><p>Bantu dua monster hijau menjelajahi pulau permen spiral! Matematika Wajib Kelas 12 · Materi Peluang.</p>
+ <div style="display:grid;gap:.5rem;justify-items:center"><input id="nm" placeholder="Nama siswa" value="${S.name}" autocomplete="off"><input id="kl" placeholder="Kelas / sekolah (opsional)" value="${S.kls}"></div>
+ <p><button class="btn g" onclick="start()">Mulai Petualangan</button><button class="btn s" onclick="S.name=S.name||'Petualang';go('map')">Buka Peta</button></p></div><div class="mon">${mon(90,'#6be070')}${cd()}</div></div>
+ <div class="card"><h2>Tujuan Petualangan</h2><ul><li>Memahami kaidah pencacahan, permutasi, dan kombinasi.</li><li>Menghitung peluang kejadian majemuk: saling lepas, tidak saling lepas, saling bebas, dan bersyarat.</li><li>Memodelkan masalah sehari-hari dan mengambil keputusan berdasarkan peluang.</li></ul></div>`;
+}
+function start(){S.name=$('#nm').value.trim()||'Petualang';S.kls=$('#kl').value.trim();go('map')}
+/* ---------- peta ---------- */
+function map(){
+ $('#app').innerHTML=`<h2>Peta Petualangan</h2><p>Selesaikan kuis tiap pos untuk membuka pos berikutnya. Pos yang sudah dibuka boleh diulang kapan saja.</p>
+ <div class="map">${POS.map((p,i)=>{const u=unl(i);return `<div class="pos ${u?'':'lock'}"><div class="swing"><div class="rope"></div><div class="candy"></div></div><h3>${p.ic} Pos ${i+1}</h3><small>${p.n}</small><small>${S.done[i]?'✅ Selesai':u?'▶️ Terbuka':'🔒 Terkunci'} · ${'⭐'.repeat(S.stars[i])||'☆'}</small><button class="btn g" ${u?'':'disabled'} onclick="go('pos',${i})">${S.done[i]?'Ulangi':'Masuk'}</button></div>`}).join('')}</div>
+ <div class="card hero"><div class="mon">${mon(80)}</div><div><h3>Refleksi & Sertifikat</h3><button class="btn" onclick="go('refl')">Isi Refleksi</button><button class="btn s" onclick="go('cert')">${S.done.every(x=>x)?'Klaim Sertifikat 🎓':'Pratinjau Sertifikat'}</button></div></div>`;
+}
+/* ---------- pos ---------- */
+const TABS=['Tujuan','Materi','Contoh Soal','Simulasi','Kuis'];
+function pos(){
+ const p=POS[S.p];
+ let b='';
+ if(S.tab==0)b=`<h3>Tujuan Pembelajaran</h3><ul>${p.tuj.map(x=>`<li>${x}</li>`).join('')}</ul><div class="form">Latar cerita: ${p.ctx}</div>`;
+ if(S.tab==1)b=`<h3>Materi Bergambar</h3><div class="row">${p.mat.map((m,i)=>`<div class="card" style="flex:1 1 220px;margin:.2rem"><div class="mon" style="text-align:center">${mon(60,['#4fcf55','#6be070','#38b24a'][i%3])}</div><h3>${m[0]}</h3><div class="form">${m[1]}</div></div>`).join('')}</div>`;
+ if(S.tab==2)b=`<h3>Contoh Soal Langkah demi Langkah</h3><div class="form">${p.ctx}</div><div id="st"></div><button class="btn g" id="nx" onclick="step()">Lihat Langkah Berikutnya</button>`;
+ if(S.tab==3)b=simUI();
+ if(S.tab==4)b=`<h3>Kuis Pos ${S.p+1}</h3><p>4 soal bervariasi: pilihan ganda A–E, isian angka, benar/salah, dan memilih kombinasi tepat.</p><button class="btn g" onclick="startQ()">Mulai Kuis</button>`;
+ $('#app').innerHTML=`<div class="card"><div style="display:flex;gap:.8rem;align-items:center"><div class="mon">${mon(64)}</div><h2>${p.ic} Pos ${S.p+1}: ${p.n}</h2></div><div class="tabs">${TABS.map((t,i)=>`<button class="tab ${i==S.tab?'on':''}" onclick="go('pos',${S.p},${i})">${t}</button>`).join('')}</div></div><div class="card">${b}</div><button class="btn s" onclick="go('map')">← Peta</button>`;
+ if(S.tab==2){S.st=0}
+ if(S.tab==3)simInit();
+}
+function step(){const e=POS[S.p].ex;$('#st').innerHTML+=`<div class="form">Langkah ${S.st+1}: ${e[S.st]}</div>`;S.st++;if(S.st>=e.length)$('#nx').style.display='none';snd(1);hopAll()}
+/* ---------- simulasi ---------- */
+const SC=[['Oranye','#ff9f1c',3],['Kuning','#ffd93d',4],['Ungu','#9b5de5',3]];
+function simUI(){return `<h3>Simulasi Kantong Permen</h3><p>Atur isi kantong, lalu ambil permen secara acak (dengan pengembalian). Bandingkan frekuensi relatif dengan peluang teoretis.</p>
+ <div class="row">${SC.map((c,i)=>`<label>${c[0]}: <b id="v${i}">${c[2]}</b><input type="range" min="0" max="10" value="${c[2]}" id="r${i}" oninput="simInit()"></label>`).join('')}</div>
+ <div>${[10,100,1000].map(n=>`<button class="btn" onclick="runSim(${n})">Jalankan n = ${n.toLocaleString('id')}</button>`).join('')}<button class="btn s" onclick="simInit(1)">Ulangi</button></div>
+ <p id="sinfo" class="form"></p><div class="chart" id="ch"></div><p><span style="color:#17375e">▮ Teori (pucat)</span> · <b>▮ Hasil simulasi (pekat)</b></p>`}
+let SM={c:[0,0,0],n:0,t:null};
+function cnt(){return SC.map((_,i)=>+$('#r'+i).value)}
+function simInit(r){clearInterval(SM.t);SM={c:[0,0,0],n:0,t:null};cnt().forEach((v,i)=>$('#v'+i).textContent=v);draw()}
+function draw(){
+ const k=cnt(),T=k.reduce((a,b)=>a+b,0);
+ $('#sinfo').textContent=T?`Total permen ${T}. Percobaan sejauh ini: ${SM.n.toLocaleString('id')}`:'Kantong kosong. Geser penggeser untuk mengisi permen.';
+ $('#ch').innerHTML=SC.map((c,i)=>{const th=T?k[i]/T:0,fr=SM.n?SM.c[i]/SM.n:0;return `<div class="col"><div class="pair"><i style="height:${th*100}%;background:${c[1]};opacity:.4"></i><i style="height:${fr*100}%;background:${c[1]}"></i></div><small>${c[0]}<br>T: ${th.toFixed(3)}<br>S: ${fr.toFixed(3)}</small></div>`}).join('');
+}
+function runSim(n){
+ const k=cnt(),T=k.reduce((a,b)=>a+b,0);if(!T)return;
+ clearInterval(SM.t);SM.c=[0,0,0];SM.n=0;const batch=Math.max(1,Math.ceil(n/40));
+ SM.t=setInterval(()=>{for(let j=0;j<batch&&SM.n<n;j++){let x=Math.random()*T,i=0;while(x>=k[i]){x-=k[i];i++}SM.c[i]++;SM.n++}draw();if(SM.n>=n){clearInterval(SM.t);snd(1);hopAll()}},40);
+}
+/* ---------- kuis ---------- */
+let Q;
+function startQ(){Q={i:0,sc:0,ans:false};S.view='quiz';render()}
+function quiz(){
+ const p=POS[S.p],q=p.q[Q.i];Q.ans=false;
+ let a='';
+ if(q.t=='mc')a=q.o.map((o,i)=>`<button class="opt" onclick="ans(${i})"><b>${'ABCDE'[i]}</b><span>${o}</span></button>`).join('');
+ if(q.t=='tf')a=`<button class="opt" onclick="ans(true)"><b>B</b><span>Benar</span></button><button class="opt" onclick="ans(false)"><b>S</b><span>Salah</span></button>`;
+ if(q.t=='num')a=`<input id="in" inputmode="decimal" placeholder="Jawaban angka, pecahan a/b, atau desimal"><button class="btn g" onclick="ans('n')">Periksa</button>`;
+ const lbl={mc:'Pilihan Ganda A–E',tf:'Benar / Salah',num:'Isian Angka'}[q.t]+(q.t=='mc'&&q.s.includes('Pilih kombinasi')?' · Pilih Kombinasi Tepat':'');
+ $('#app').innerHTML=`<div class="card"><div class="bar"><i style="width:${Q.i/4*100}%"></i></div><small>Soal ${Q.i+1} dari 4 · ${lbl} · Skor ${Q.sc}</small><div style="display:flex;gap:.8rem;align-items:center"><div class="mon">${mon(60)}</div><h3>${q.s}</h3></div><div id="ar">${a}</div><div id="fb"></div></div>`;
+}
+function ans(v){
+ if(Q.ans)return;const q=POS[S.p].q[Q.i];let ok;
+ if(q.t=='num'){let s=$('#in').value.trim().replace(',','.');let x=s.includes('/')?s.split('/')[0]/s.split('/')[1]:parseFloat(s);if(isNaN(x))return;ok=Math.abs(x-q.a)<=(q.tol||1e-6)}
+ else ok=v===q.a;
+ Q.ans=true;if(ok)Q.sc++;
+ if(q.t=='mc'){document.querySelectorAll('.opt').forEach((b,i)=>{if(i==q.a)b.classList.add('ok');else if(i==v)b.classList.add('no')})}
+ if(q.t=='tf'){document.querySelectorAll('.opt').forEach((b,i)=>{const val=i==0;if(val===q.a)b.classList.add('ok');else if(val===v)b.classList.add('no')})}
+ snd(ok);if(ok)hopAll();
+ const last=Q.i==3;
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Benar! ⭐ +1 bintang':'Belum tepat.'}</b><br>${q.e}</div><button class="btn g" onclick="${last?'finish()':'Q.i++;quiz()'}">${last?'Lihat Hasil':'Soal Berikutnya'}</button>`;
+}
+function finish(){
+ const st=Q.sc==4?3:Q.sc==3?2:Q.sc>=2?1:0;
+ if(Q.sc>=2){S.done[S.p]=1;S.stars[S.p]=Math.max(S.stars[S.p],st)}
+ const pass=Q.sc>=2;
+ $('#app').innerHTML=`<div class="card hero"><div class="mon">${mon(120)}</div><div><h2>${pass?'Pos selesai! 🎉':'Hampir berhasil!'}</h2><p>Skor ${Q.sc}/4 · ${'⭐'.repeat(st)||'☆'}</p><p>${pass?'Pos berikutnya terbuka.':'Capai minimal 2 benar untuk membuka pos berikutnya. Pelajari lagi lalu coba ulang.'}</p><button class="btn g" onclick="go('map')">Ke Peta</button><button class="btn s" onclick="go('pos',S.p,1)">Baca Materi</button><button class="btn" onclick="startQ()">Ulangi Kuis</button></div></div>`;
+ if(pass)hopAll();
+}
+/* ---------- refleksi ---------- */
+function refl(){
+ $('#app').innerHTML=`<div class="card"><h2>Refleksi Pembelajaran</h2>${REF.map((r,i)=>`<p><b>${r}</b><br><textarea rows="3" style="max-width:100%" oninput="S.ref['t${i}']=this.value">${S.ref['t'+i]||''}</textarea></p>`).join('')}
+ <p><b>Seberapa paham kamu pada materi peluang?</b></p>${['Masih bingung','Cukup paham','Paham','Sangat paham'].map((l,i)=>`<label style="display:block"><input type="radio" name="rt" style="width:auto" ${S.ref.rt==l?'checked':''} onchange="S.ref.rt='${l}'"> ${l}</label>`).join('')}
+ <p><button class="btn g" onclick="go('cert')">Lanjut ke Sertifikat</button><button class="btn s" onclick="go('map')">Peta</button></p></div>`;
+}
+/* ---------- sertifikat ---------- */
+const comp=['Kaidah pencacahan & permutasi','Kombinasi','Peluang kejadian majemuk','Simulasi & frekuensi harapan'];
+function tgl(){return new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}
+function cert(){
+ const ok=S.done.every(x=>x);
+ $('#app').innerHTML=`${ok?'':'<div class="fb no">Ini hanya pratinjau. Selesaikan keempat pos untuk mengklaim sertifikat resmi.</div>'}
+ <div id="cert"><div style="display:flex;justify-content:center;gap:1rem;align-items:flex-end;flex-wrap:wrap">${mon(90)}${cd()}${mon(60,'#6be070')}</div>
+ <h1 style="color:#2a9d3a;margin:.2em">Sertifikat Petualang Peluang</h1><p>Diberikan kepada</p>
+ <h2 style="font-size:clamp(1.6rem,5vw,2.6rem);border-bottom:3px dotted #ff9f1c;display:inline-block;padding:0 1em">${S.name||'Petualang'}</h2>
+ <p>${S.kls?'Kelas/Sekolah: '+S.kls+' · ':''}Matematika Wajib Kelas 12</p>
+ <p>telah menyelesaikan petualangan materi <b>Peluang</b> dengan capaian <b>${tot()} dari 12 bintang</b>.</p>
+ <p><small>Kompetensi: ${comp.join(' · ')}</small></p>
+ ${S.ref.rt?`<p><small>Pemahaman diri: ${S.ref.rt}</small></p>`:''}<p>${tgl()}</p></div>
+ <p><button class="btn g" onclick="window.print()">Cetak / Simpan PDF</button><button class="btn" onclick="png()">Unduh Gambar PNG</button><button class="btn s" onclick="S.done=[0,0,0,0];S.stars=[0,0,0,0];go('title')">Main Lagi</button><button class="btn s" onclick="go('refl')">Refleksi</button></p>`;
+}
+function png(){
+ const c=document.createElement('canvas');c.width=1400;c.height=990;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,990);g.addColorStop(0,'#e9f8ff');g.addColorStop(1,'#fffbe8');x.fillStyle=g;x.fillRect(0,0,1400,990);
+ x.strokeStyle='#4fcf55';x.lineWidth=14;x.strokeRect(30,30,1340,930);x.lineWidth=4;x.strokeRect(55,55,1290,880);
+ const m=(cx,cy,r)=>{x.fillStyle='#4fcf55';x.beginPath();x.ellipse(cx,cy,r,r*.9,0,0,7);x.fill();x.fillStyle='#fff';[-1,1].forEach(s=>{x.beginPath();x.arc(cx+s*r*.35,cy-r*.25,r*.3,0,7);x.fill()});x.fillStyle='#17375e';[-1,1].forEach(s=>{x.beginPath();x.arc(cx+s*r*.3,cy-r*.2,r*.13,0,7);x.fill()});x.beginPath();x.arc(cx,cy+r*.25,r*.3,0,Math.PI);x.fill()};
+ m(450,200,75);m(950,215,55);
+ x.fillStyle='#8a5a2b';x.fillRect(698,70,5,70);const cg=x.createRadialGradient(695,190,5,700,190,55);cg.addColorStop(0,'#ffe9a0');cg.addColorStop(1,'#ff9f1c');x.fillStyle=cg;x.beginPath();x.arc(700,190,55,0,7);x.fill();
+ x.textAlign='center';x.fillStyle='#2a9d3a';x.font='bold 70px "Trebuchet MS",sans-serif';x.fillText('Sertifikat Petualang Peluang',700,380);
+ x.fillStyle='#17375e';x.font='32px sans-serif';x.fillText('Diberikan kepada',700,440);
+ x.font='bold 80px "Trebuchet MS",sans-serif';x.fillText(S.name||'Petualang',700,540);
+ x.fillStyle='#ff9f1c';x.fillRect(350,565,700,5);x.fillStyle='#17375e';x.font='32px sans-serif';
+ x.fillText((S.kls?S.kls+' · ':'')+'Matematika Wajib Kelas 12',700,625);
+ x.fillText('telah menyelesaikan petualangan materi Peluang dengan capaian '+tot()+' dari 12 bintang',700,685);
+ x.font='26px sans-serif';x.fillText('Kompetensi: '+comp.join(' · '),700,750);x.fillText(tgl(),700,850);
+ const a=document.createElement('a');a.download='sertifikat-petualang-peluang.png';a.href=c.toDataURL('image/png');a.click();
+}
+render();
+</script>
+</body>
+</html>
